@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+<defs><radialGradient id="p" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d98f83"/><stop offset="1" stop-color="#f6dcd4"/></radialGradient><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17404a"/><stop offset="1" stop-color="#0b1f2a"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#f)"/>
+<circle cx="256" cy="212" r="134" fill="url(#p)" stroke="#2bb3a3" stroke-width="12"/>
+<path d="M256 106c22 10 18 44 36 54s50-10 58 12-24 34-24 54 26 38 10 56-40 0-56 10-10 24-26 24-14-20-30-26-46 6-56-14 18-34 18-54-28-32-18-52 40 0 54-12 12-60 34-52z" fill="#c4452f"/>
+<circle cx="256" cy="212" r="38" fill="#1b0705"/>
+<text x="256" y="446" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial" font-weight="700" font-size="88" letter-spacing="3" fill="#ffffff">E-BA</text></svg>
