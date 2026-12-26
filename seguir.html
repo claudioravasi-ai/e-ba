@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-BA · Verificación y seguimiento</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b1f2a"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://firestore.googleapis.com; form-action 'none'; base-uri 'none'">
+<link rel="icon" type="image/png" href="iconos/favicon-32.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0,#145b63,#0b1f2a 60%);color:#0d1b26;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding:22px 14px}
+main{max-width:520px;margin:0 auto;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}.cab{padding:16px 20px;background:#0b1f2a;color:#e8f4f3}.cab b{display:block;font-size:20px}.cab small{color:#a9c6ca;font-size:13.5px}
+.est{display:flex;gap:14px;align-items:center;padding:18px 20px;color:#fff;background:#0b6e4f}.est.mal{background:#a01238}.est.av{background:#8f3f0c}.est.gris{background:#33505e}.est i{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font:900 25px sans-serif;flex:none}.est b{display:block;font-size:19px;line-height:1.2}.est span{font-size:14.5px}
+.c{padding:18px 20px}dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 16px}dt{color:#5f707e;font-size:14px}dd{margin:0;font-weight:650;overflow-wrap:anywhere}h2{font-size:17px;margin:0 0 12px}
+ol{list-style:none;margin:0 0 14px;padding:0}li{position:relative;padding:0 0 16px 36px}li:before{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;border:2px solid #9ab0bb;background:#fff}li:after{content:"";position:absolute;left:12.5px;top:25px;bottom:-2px;width:1.5px;background:#cbd8de}li:last-child:after{display:none}li.ok:before{background:#12a679;border-color:#12a679}li b{display:block}li span{font-size:14px;color:#3b4b59}
+button{font:650 16px/1.2 inherit;font-family:inherit;min-height:50px;border-radius:13px;border:1.5px solid #0a7a71;background:#0a7a71;color:#fff;padding:10px 18px;width:100%;cursor:pointer}button.no{background:#fff;color:#0a7a71;margin-top:9px}button:disabled{opacity:.5}.n{background:#f1f6f7;border-radius:12px;padding:11px 14px;font-size:14.5px;color:#3b4b59;margin:0 0 14px}.n.av{background:#fff3e0;color:#6b3a00}.pie{padding:0 20px 20px;font-size:13px;color:#5f707e}hr{border:0;border-top:1px solid #d9e2e8;margin:18px 0}:focus-visible{outline:3px solid #18b6a8;outline-offset:2px}
+</style></head><body><main><div class="cab"><b>E-BA</b><small>Unidad de Endoscopía Digestiva · Hospital Regional Ushuaia</small></div><div id="r" aria-live="polite"><div class="est gris"><i>…</i><div><b>Consultando</b><span>Un momento, por favor.</span></div></div></div></main>
+<script>
+/* LUMEN · datos de conexión a Firebase.
+   Mientras esté en null, LUMEN funciona solo en este equipo (sin nube).
+   Para activarla, reemplazar null por el objeto que da Firebase al registrar la app web, por ejemplo:
+   var LUMEN_NUBE_CONFIG = { apiKey: "…", authDomain: "lumen-hru.firebaseapp.com", projectId: "lumen-hru", storageBucket: "…", messagingSenderId: "…", appId: "…" };
+   Estos datos no son secretos: la protección la dan las reglas de seguridad (firestore.rules). */
+var LUMEN_NUBE_CONFIG = {
+  apiKey: "AIzaSyDGPcIK4A4f-W_VA5rPR8ij5WvXcOEBzdM",
+  authDomain: "lumen-hru.firebaseapp.com",
+  projectId: "lumen-hru",
+  storageBucket: "lumen-hru.firebasestorage.app",
+  messagingSenderId: "457545987645",
+  appId: "1:457545987645:web:c6383b4c24c7ad9f535c54"
+};
+</script>
+<script>
+(function () {
+  var q = {}, r = document.getElementById('r'), C = LUMEN_NUBE_CONFIG, raiz = 'projects/' + C.projectId + '/databases/(default)/documents', U = 'https://firestore.googleapis.com/v1/', orden, ocupado = false;
+  location.hash.slice(1).split('&').forEach(function (p) { var k = p.split('='); try { q[k[0]] = decodeURIComponent(k[1] || ''); } catch (e) { } });
+  window.addEventListener('hashchange', function () { location.reload(); });
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function f(n) { return new Date(n).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }); }
+  function cab(c, i, t, s) { return '<div class="est ' + c + '"><i>' + i + '</i><div><b>' + t + '</b><span>' + s + '</span></div></div>'; }
+  var PIE = '<div class="pie">Firma electrónica (Ley 25.506). Esta página no muestra datos del paciente (Ley 25.326).</div>';
+  function pedir(col) {
+    return fetch(U + raiz + '/' + col + '/' + q.c + '?key=' + encodeURIComponent(C.apiKey), { referrerPolicy: 'no-referrer', cache: 'no-store' }).then(function (x) { if (x.status === 404) return null; if (!x.ok) throw new Error('red'); return x.json(); }).then(function (j) {
+      if (!j) return null; var o = {}; Object.keys(j.fields || {}).forEach(function (k) { var v = j.fields[k]; o[k] = v.stringValue !== undefined ? v.stringValue : v.timestampValue !== undefined ? +new Date(v.timestampValue) : +(v.integerValue !== undefined ? v.integerValue : v.doubleValue); }); return o;
+    });
+  }
+  function ver() {
+    if (!/^(INF|HIS)(-[0-9A-F]{4}){3}$/.test(q.c || '') || !/^[0-9a-f]{16}$/.test(q.h || '')) { r.innerHTML = cab('av', '?', 'Código incompleto', 'Escaneá de nuevo el QR del papel.') + '<div class="c"></div>' + PIE; return; }
+    Promise.all([pedir('eba_seguimiento'), q.c.slice(0, 3) === 'HIS' ? pedir('eba_recepcion') : null]).then(function (x) { mostrar(x[0], x[1]); }, function () { r.innerHTML = cab('gris', '!', 'No se pudo consultar', 'Puede ser internet. El documento no está invalidado.') + '<div class="c"><button type="button" id="otra">Probar de nuevo</button></div>' + PIE; });
+  }
+  function mostrar(a, c) {
+    if (!a) { r.innerHTML = cab('av', '?', 'Código no registrado', 'No figura en la base de la Unidad.') + '<div class="c"><p class="n">Consultá a la Unidad de Endoscopía Digestiva antes de usar este documento.</p></div>' + PIE; return; }
+    if (a.h !== q.h || q.f && +q.f !== a.cuando) { r.innerHTML = cab('mal', '!', 'El documento no coincide', 'Los datos del QR no son los registrados.') + '<div class="c"><p class="n">No lo uses como válido. Consultá a la Unidad de Endoscopía Digestiva.</p></div>' + PIE; return; }
+    orden = a.tipo === 'orden'; var rep = a.reemplazadaPor, h = rep ? cab('av', '!', rep === 'anulada' ? 'Orden anulada' : orden ? 'Orden reemplazada' : 'Hay una versión más nueva', 'Era auténtica, pero ya no es la vigente.') : cab('', '✓', orden ? 'Orden auténtica' : 'Informe auténtico', 'Firmado por la Unidad y vigente.');
+    h += '<div class="c">' + (rep && rep !== 'anulada' ? '<p class="n av">Documento vigente: <b>' + esc(rep) + '</b>. Pedilo a la Unidad de Endoscopía.</p>' : '') + '<dl><dt>Documento</dt><dd>' + (orden ? 'Orden de histopatología' : 'Informe de esófago de Barrett' + (a.version > 1 ? ', versión ' + a.version : '')) + '</dd><dt>Código</dt><dd>' + esc(q.c) + '</dd><dt>Firma</dt><dd>' + f(a.cuando) + '</dd>' + (a.matricula ? '<dt>Matrícula</dt><dd>' + esc(a.matricula) + '</dd>' : '') + (!orden ? '<dt>Estado</dt><dd>' + ({ concluido: 'Concluido', pendiente: 'Espera la histopatología', sinhisto: 'Sin histología' }[a.estado] || 'Con datos sin completar') + '</dd>' : '') + '</dl>';
+    if (orden) h += '<hr><h2>Seguimiento</h2><ol><li class="ok"><b>Orden firmada</b><span>' + f(a.cuando) + '</span></li><li' + (c ? ' class="ok"' : '') + '><b>Muestras recibidas en Anatomía Patológica</b><span>' + (c ? f(c.cuando) : 'Sin registrar') + '</span></li><li' + (a.resultado ? ' class="ok"' : '') + '><b>Resultado cargado por el endoscopista</b><span>' + (a.resultado ? f(a.resultado) : 'Pendiente') + '</span></li></ol>' + (!c && !rep && !a.resultado ? '<div id="reg"><button type="button" id="r1">Registrar recepción</button></div>' : '');
+    r.innerHTML = h + '</div>' + PIE;
+  }
+  function registrar(b) {
+    if (ocupado) return; ocupado = true; b.disabled = true; b.textContent = 'Registrando…';
+    fetch(U + raiz + ':commit?key=' + encodeURIComponent(C.apiKey), { method: 'POST', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ writes: [{ update: { name: raiz + '/eba_recepcion/' + q.c, fields: {} }, updateTransforms: [{ fieldPath: 'cuando', setToServerValue: 'REQUEST_TIME' }], currentDocument: { exists: false } }] }) })
+      .then(function (x) { ocupado = false; if (!x.ok && x.status !== 409 && x.status !== 400 && x.status !== 403) throw new Error('red'); ver(); }).catch(function () { ocupado = false; b.disabled = false; b.textContent = 'No se pudo registrar. Probar de nuevo'; });
+  }
+  document.addEventListener('click', function (x) {
+    var b = x.target.closest('button'); if (!b) return;
+    if (b.id === 'otra') ver(); if (b.id === 'r1') { document.getElementById('reg').innerHTML = '<p class="n">Solo para Anatomía Patológica: queda la fecha y la hora de ahora, y no se puede deshacer. ¿Llegaron todos los frascos de la orden?</p><button type="button" id="r2">Sí, llegaron las muestras</button><button type="button" class="no" id="r3">Todavía no</button>'; } if (b.id === 'r3') document.getElementById('reg').innerHTML = '<button type="button" id="r1">Registrar recepción</button>'; if (b.id === 'r2') registrar(b);
+  });
+  ver();
+})();
+</script></body></html>
